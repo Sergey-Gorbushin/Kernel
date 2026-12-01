@@ -16,8 +16,8 @@ import { SearchIcon, ClearIcon, EyeIcon } from '../shared/icons';
  * states supported.
  *
  * `slider` ({ min = 0, max = 100, step = 1 }) adds a range slider on the
- * bottom edge of the field (track + white thumb, thumb half-clipped by the
- * field). It is two-way bound to the numeric value in the field: dragging
+ * bottom edge of the field (track + white thumb, centered on the border and
+ * not clipped). It is two-way bound to the numeric value in the field: dragging
  * writes the number into the input, typing moves the thumb. Works for all
  * sizes (8px inset from the sides, thumb 18px, track 4px).
  *
@@ -112,7 +112,7 @@ export function Input({
   };
   const THUMB = 18;
   const sliderEl = sliderCfg && (
-    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: s.radius, pointerEvents: 'none' }}>
+    <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
       <div
         ref={trackRef}
         onPointerDown={onSliderDown}
