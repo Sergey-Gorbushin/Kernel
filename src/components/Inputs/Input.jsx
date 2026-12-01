@@ -15,6 +15,12 @@ import { SearchIcon, ClearIcon, EyeIcon } from '../shared/icons';
  * pass an explicit value via props to override it. `error` and `disabled`
  * states supported.
  *
+ * `slider` ({ min = 0, max = 100, step = 1 }) adds a range slider on the
+ * bottom edge of the field (track + white thumb, thumb half-clipped by the
+ * field). It is two-way bound to the numeric value in the field: dragging
+ * writes the number into the input, typing moves the thumb. Works for all
+ * sizes (8px inset from the sides, thumb 18px, track 4px).
+ *
  * @example
  * <Input label="Search" showIcon caption="Optional hint" />
  */
@@ -37,6 +43,7 @@ export function Input({
   value,
   defaultValue,
   type,
+  slider,
   ...rest
 }) {
   const s = controlSizes[size] || controlSizes.default;
@@ -72,6 +79,61 @@ export function Input({
     : focused
     ? `inset 0 0 0 1px ${colors.borderInputFocus}, 0 0 0 2px ${colors.ringInputFocus}`
     : `inset 0 0 0 1px ${colors.border}`;
+
+  const sliderCfg = slider ? { min: 0, max: 100, step: 1, ...(slider === true ? {} : slider) } : null;
+  const trackRef = React.useRef(null);
+  const emitValue = (v) => {
+    if (!inputRef.current) return;
+    if (!isControlled) setInnerValue(String(v));
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+    setter.call(inputRef.current, String(v));
+    inputRef.current.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  const numeric = parseFloat(String(currentValue).replace(',', '.'));
+  const ratio = sliderCfg && isFinite(numeric)
+    ? Math.min(1, Math.max(0, (numeric - sliderCfg.min) / (sliderCfg.max - sliderCfg.min)))
+    : 0;
+  const dragTo = (clientX) => {
+    const r = trackRef.current.getBoundingClientRect();
+    const t = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    const raw = sliderCfg.min + t * (sliderCfg.max - sliderCfg.min);
+    const stepped = Math.round(raw / sliderCfg.step) * sliderCfg.step;
+    const dec = (String(sliderCfg.step).split('.')[1] || '').length;
+    emitValue(Number(Math.min(sliderCfg.max, Math.max(sliderCfg.min, stepped)).toFixed(dec)));
+  };
+  const onSliderDown = (e) => {
+    if (disabled) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragTo(e.clientX);
+  };
+  const onSliderMove = (e) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) dragTo(e.clientX);
+  };
+  const THUMB = 18;
+  const sliderEl = sliderCfg && (
+    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: s.radius, pointerEvents: 'none' }}>
+      <div
+        ref={trackRef}
+        onPointerDown={onSliderDown}
+        onPointerMove={onSliderMove}
+        style={{
+          position: 'absolute', left: 8, right: 8, top: s.height - 9, height: THUMB,
+          pointerEvents: disabled ? 'none' : 'auto', cursor: 'pointer', touchAction: 'none',
+        }}
+      >
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 7, height: 4, borderRadius: 2, backgroundColor: disabled ? colors.border : colors.textPrimary }} />
+        <div
+          style={{
+            position: 'absolute', top: 0, width: THUMB, height: THUMB, borderRadius: '50%',
+            left: `calc((100% - ${THUMB}px) * ${ratio})`,
+            boxSizing: 'border-box', backgroundColor: colors.white,
+            border: `1px solid ${colors.border}`, boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
+          }}
+        />
+      </div>
+    </div>
+  );
 
   const fieldEl = (
     <div style={{ position: 'relative', width: '100%' }}>
@@ -122,6 +184,7 @@ export function Input({
           ...style,
         }}
       />
+      {sliderEl}
       {hasRight && (
         <div ref={rightRef} style={{ position: 'absolute', right: sidePad, top: '50%', transform: 'translateY(-50%)', display: 'flex', alignItems: 'center', gap: s.iconGap }}>
           {suffix && (
