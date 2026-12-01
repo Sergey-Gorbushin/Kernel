@@ -110,6 +110,7 @@ export function Input({
   const onSliderMove = (e) => {
     if (e.currentTarget.hasPointerCapture(e.pointerId)) dragTo(e.clientX);
   };
+  const [thumbHot, setThumbHot] = React.useState(false);
   const THUMB = 18;
   const sliderEl = sliderCfg && (
     <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
@@ -117,6 +118,9 @@ export function Input({
         ref={trackRef}
         onPointerDown={onSliderDown}
         onPointerMove={onSliderMove}
+        onPointerEnter={() => setThumbHot(true)}
+        onPointerLeave={(e) => { if (!e.currentTarget.hasPointerCapture(e.pointerId)) setThumbHot(false); }}
+        onPointerUp={() => setThumbHot(false)}
         style={{
           position: 'absolute', left: 8, right: 8, top: s.height - 9, height: THUMB,
           pointerEvents: disabled ? 'none' : 'auto', cursor: 'pointer', touchAction: 'none',
@@ -129,6 +133,7 @@ export function Input({
             left: `calc((100% - ${THUMB}px) * ${ratio})`,
             boxSizing: 'border-box', backgroundColor: colors.white,
             border: `1px solid ${colors.border}`, boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
+            transform: thumbHot && !disabled ? 'scale(1.2)' : 'scale(1)', transition: 'transform 120ms ease-out',
           }}
         />
       </div>
