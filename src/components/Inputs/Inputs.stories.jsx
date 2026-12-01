@@ -68,3 +68,18 @@ export const Suffix = () => (
   </DesignSystemSectionPage>
 );
 Suffix.parameters = { controls: { disable: true } };
+
+/** Input with a range slider on the bottom edge — two-way bound to the number in the field, all five sizes. */
+export const WithSlider = () => (
+  <DesignSystemSectionPage title="Инпуты">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 40, maxWidth: 360 }}>
+      {CONTROL_SIZE_NAMES.map((size) => (
+        <div key={size} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <Input size={size} placeholder="от" defaultValue="40" suffix="₽" slider={{ min: 0, max: 100 }} />
+          <div style={{ fontFamily: monoFontFamily, fontSize: 11, color: colors.textFaint }}>{size} · {SPECS[size]}</div>
+        </div>
+      ))}
+    </div>
+  </DesignSystemSectionPage>
+);
+WithSlider.parameters = { controls: { disable: true } };
