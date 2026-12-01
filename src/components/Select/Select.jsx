@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import { colors, palette } from '../../styles/tokens';
 import { FONT_FAMILY } from '../../tokens/typography';
 import { controlSizes } from '../../tokens/sizing';
+import { shadows } from '../../tokens/elevation';
+import { Checkbox } from '../CheckboxRadio/Checkbox';
 import { SearchIcon, ClearIcon, ChevronDownIcon, CheckIcon } from '../shared/icons';
 
 function normalize(options) {
@@ -225,7 +227,7 @@ export function Select({
         width: dropdownRect.width,
         background: colors.white,
         borderRadius: s.radius,
-        boxShadow: `inset 0 0 0 1px ${colors.border}, 0 8px 24px rgba(0,0,0,0.08)`,
+        boxShadow: shadows.dropdown, // same panel elevation as Dropdown, no border
         maxHeight: 240,
         overflowY: 'auto',
         zIndex: 9999,
@@ -244,24 +246,7 @@ export function Select({
             onMouseEnter={(e) => { e.currentTarget.style.background = colors.pageBg; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
           >
-            {multiple && (
-              <span
-                style={{
-                  width: 14,
-                  height: 14,
-                  borderRadius: 3,
-                  flexShrink: 0,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: isSelected ? 'none' : `inset 0 0 0 1px ${colors.border}`,
-                  background: isSelected ? colors.grey7 : 'transparent',
-                  color: colors.white,
-                }}
-              >
-                {isSelected && <CheckIcon size={10} />}
-              </span>
-            )}
+            {multiple && <Checkbox size="md" checked={isSelected} style={{ pointerEvents: 'none', flexShrink: 0 }} />}
             <span style={{ ...textStyle, color: colors.textBody, flex: '1 1 auto', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{opt.label}</span>
             {!multiple && isSelected && (
               <span style={{ display: 'flex', color: colors.iconInput, flexShrink: 0 }}>
