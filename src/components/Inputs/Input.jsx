@@ -113,7 +113,7 @@ export function Input({
   const [thumbHot, setThumbHot] = React.useState(false);
   const THUMB = 18;
   const sliderEl = sliderCfg && (
-    <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+    <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: s.height, pointerEvents: 'none' }}>
       <div
         ref={trackRef}
         onPointerDown={onSliderDown}
@@ -122,7 +122,7 @@ export function Input({
         onPointerLeave={(e) => { if (!e.currentTarget.hasPointerCapture(e.pointerId)) setThumbHot(false); }}
         onPointerUp={() => setThumbHot(false)}
         style={{
-          position: 'absolute', left: 8, right: 8, top: s.height - 9, height: THUMB,
+          position: 'absolute', left: 8, right: 8, bottom: -9, height: THUMB,
           pointerEvents: disabled ? 'none' : 'auto', cursor: 'pointer', touchAction: 'none',
         }}
       >
@@ -143,7 +143,7 @@ export function Input({
   );
 
   const fieldEl = (
-    <div style={{ position: 'relative', width: '100%' }}>
+    <div style={{ position: 'relative', width: '100%', height: s.height, lineHeight: 0 }}>
       {showIcon && (
         <span
           style={{
@@ -171,7 +171,11 @@ export function Input({
         onBlur={(e) => { setFocused(false); onBlur && onBlur(e); }}
         onChange={(e) => { if (!isControlled) setInnerValue(e.target.value); onChange && onChange(e); }}
         style={{
+          display: 'block',
           height: s.height,
+          minHeight: s.height,
+          maxHeight: s.height,
+          margin: 0,
           borderRadius: s.radius,
           padding: s.padding,
           paddingLeft: showIcon ? sidePad + s.iconSize + s.iconGap : sidePad,
