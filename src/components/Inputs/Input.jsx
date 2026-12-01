@@ -132,8 +132,10 @@ export function Input({
             position: 'absolute', top: 0, width: THUMB, height: THUMB, borderRadius: '50%',
             left: `calc((100% - ${THUMB}px) * ${ratio})`,
             boxSizing: 'border-box', backgroundColor: colors.white,
-            border: `1px solid ${colors.border}`, boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
-            transform: thumbHot && !disabled ? 'scale(1.2)' : 'scale(1)', transition: 'transform 120ms ease-out',
+            border: `1px solid ${colors.border}`, boxShadow: thumbHot && !disabled
+              ? '0 0 0 4px rgba(0, 0, 0, 0.15), 0 2px 8px 0 rgba(0, 0, 0, 0.15)'
+              : '0 2px 8px 0 rgba(0, 0, 0, 0.15)',
+            transition: 'box-shadow 120ms ease-out',
           }}
         />
       </div>
