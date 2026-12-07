@@ -265,7 +265,7 @@ export function Select({
       {label && <span style={labelStyle}>{label}</span>}
       <div
         ref={fieldRef}
-        onClick={() => { if (!disabled) { setOpen((o) => !o); if (searchable && inputRef.current) inputRef.current.focus(); } }}
+        onClick={() => { if (!disabled) { setOpen((o) => (searchable ? true : !o)); if (searchable && inputRef.current) inputRef.current.focus(); } }}
         onKeyDown={(e) => {
           if (disabled) return;
           if (e.key === 'Escape') { setOpen(false); setQuery(''); }
@@ -288,7 +288,7 @@ export function Select({
           outline: 'none',
         }}
       >
-        {showIcon && (
+        {showIcon && (!searchable || open) && (
           <span style={{ display: 'flex', flexShrink: 0, color: disabled ? colors.textPlaceholder : colors.iconInput }}>
             {icon || <SearchIcon size={s.iconSize} />}
           </span>
