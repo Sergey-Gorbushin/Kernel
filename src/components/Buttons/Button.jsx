@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Menu } from 'lucide-react';
 import { colors, palette } from '../../styles/tokens';
 import { FONT_FAMILY } from '../../tokens/typography';
-import { shadows } from '../../tokens/elevation';
 
 // Ported from the "For_claude.fig" Buttons page (Primary Buttons V2 component
 // set). Heights/radii match the shared control sizes (Input/Select), but
@@ -35,7 +34,6 @@ function variantColors(variant, color, hovered) {
       fill: hovered ? palette.grey[0] : colors.white,
       text: palette.grey[6],
       border: `1px solid ${palette.grey[3]}`,
-      boxShadow: shadows.buttonOutline,
     };
   }
   if (variant === 'secondary') {
@@ -66,8 +64,8 @@ function variantColors(variant, color, hovered) {
  * `variant="accent"` fills with the palette's .5 shade (hover .4). Pass
  * `color` to pin a palette; omit it to follow the product accent set by a
  * `data-theme` wrapper (neutral by default — see accentThemes in tokens.js).
- * `variant="tertiary"` is a1 fill with a 1px grey.3 border and a soft shadow,
- * hover grey.0, grey.6 text/icons — per the user's reference screenshot.
+ * `variant="tertiary"` is a1 fill with a 1px grey.3 border and no shadow,
+ * hover grey.0, grey.6 text/icons.
  *
  * @example
  * <Button size="default" variant="accent" showLeftIcon>Button Title</Button>
