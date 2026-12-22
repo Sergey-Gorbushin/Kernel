@@ -24,7 +24,7 @@ function Item({ item }) {
         <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
           <span style={{ ...textStyle(14, 22, colors.textBody), overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.label}</span>
           {item.caption && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: -2 }}>
               <span style={{ ...textStyle(12, 20, colors.iconInput), overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.caption}</span>
             </div>
           )}
@@ -52,7 +52,7 @@ function Item({ item }) {
  * custom scrollbar track was decorative and isn't reproduced — falls back to
  * the native scrollbar). Each item: optional 16px leading icon, label
  * (14/22, `colors.textBody`), optional caption line (12px, `colors.iconInput`
- * grey), optional trailing count (`colors.textPlaceholder`), a `selected`
+ * grey, pulled 2px up toward the label), optional trailing count (`colors.textPlaceholder`), a `selected`
  * checkmark, and/or a trailing 16px icon/checkbox/radio (`selected` is drawn
  * before `endIcon`, and both are suppressed once a checkbox/radio is set).
  * `items` also accepts `{ divider: true }` rows.
