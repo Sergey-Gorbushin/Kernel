@@ -57,13 +57,12 @@ export const Variants = () => (
         <Button variant="neutral">Neutral</Button>
         <Button variant="secondary">Secondary</Button>
         <Button variant="tertiary">Tertiary</Button>
-        <Button variant="accent">Accent</Button>
         {BUTTON_ACCENT_COLOR_NAMES.map((c) => (
-          <Button key={c} variant="accent" color={c}>{c}</Button>
+          <Button key={c} variant="accent" color={c}>{c[0].toUpperCase() + c.slice(1)}</Button>
         ))}
       </div>
       <div style={{ fontFamily: monoFontFamily, fontSize: 11, color: colors.textFaint }}>
-        Hover any button to see the hover fill. "Accent" has no color set, so it follows the product theme.
+        Hover any button to see the hover fill. Accent buttons take their color from the product palette (blue, cryola, green, amethyst).
       </div>
     </div>
   </DesignSystemSectionPage>
